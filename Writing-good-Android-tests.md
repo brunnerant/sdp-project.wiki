@@ -1,4 +1,4 @@
-# Overview
+## Overview
 Writing good android tests is not an easy task, given the complexity of the Android SDK. The ultimate goal when writing tests is to test components as individually as possible, so that fewer functionality can be tested at a time, but in a more precise way.
 
 ## Testing intents vs End-to-end testing
