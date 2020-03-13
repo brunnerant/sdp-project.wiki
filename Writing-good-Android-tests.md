@@ -40,6 +40,7 @@ public void launchActivity(...) {
 
 And we must of course not forget to destroy the activity after each test:
 ```java
+// Finishes the activity
 public void finishActivity() {
     testRule.finishActivity();
 }
