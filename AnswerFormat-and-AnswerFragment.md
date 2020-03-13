@@ -6,6 +6,6 @@ The answer fragments are instanciated from the question fragment dynamically, de
 # The AnswerFormat type
 The `AnswerFormat` type is a class hierarchy that can be pattern-matched on, and that represents the different types of answers. Each `AnswerFormat` subclass represents a single type of answer, and it should correspond to an `AnswerFragment` of the same name.
 
-The `AnswerFragment` will take as its argument the corresponding `AnswerFormat`, so that it can render the input fields correctly. As a convention, we will pass the parameter with the key `ch.epfl.qedit.view.QuestionFragment.ANSWER_FORMAT`.
+The `AnswerFragment` will take as its argument the corresponding `AnswerFormat`, so that it can render the input fields correctly. As a convention, we will pass the parameter with the key `QuestionFragment.ANSWER_FORMAT`, which is a public static field of the class `QuestionFragment`.
 
-For example, there will be a `MatrixFormat` for matrices/tables answers. Therefore, there should also be a corresponding `MatrixAnwserFragment` responsible for inputing matrices from the user. Its method `onCreate` expects as argument a `MatrixFormat` value, under the key `ch.epfl.qedit.view.QuestionFragment.ANSWER_FORMAT`.
+For example, there will be a `MatrixFormat` for matrices/tables answers. Therefore, there should also be a corresponding `MatrixAnwserFragment` responsible for inputing matrices from the user. Its method `onCreate` expects as argument a `MatrixFormat` value, under the key `QuestionFragment.ANSWER_FORMAT`.
