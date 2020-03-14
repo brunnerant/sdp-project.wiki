@@ -46,7 +46,7 @@ public void finishActivity() {
 }
 ```
 
-## Asynchronous intents using `IdlingResource
+## Asynchronous intents using `IdlingResource`
 In some cases, intents are sent asynchronously, such as when a login request is sent to an authentication server. In these cases, using `intended(...)` doesn't work because espresso only looks ahead a small period of time in the future (~15ms).
 To circumvent that issue, espresso provides the `IdlingResource` class that allows espresso to wait before checking for intents. Basically, as long as a registered `IdlingResource` is not idle, espresso will not check for intents.
 This requires little configuration though. Specifically, it requires to register the idling resources before running the tests. To do this, use the following methods:
