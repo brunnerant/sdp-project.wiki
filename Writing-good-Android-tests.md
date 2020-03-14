@@ -1,7 +1,7 @@
 ## Overview
 Writing good android tests is not an easy task, given the complexity of the Android SDK. The ultimate goal when writing tests is to test components as individually as possible, so that fewer features can be tested at a time, but in a more thorough way.
 
-## Testing intents vs End-to-end testing
+## Testing intents vs end-to-end testing
 Testing that an application flow is correct can be done by creating end-to-end tests. Basically, it consists of testing the paths along which a user can navigate in the application.
 However, there is one flaw in doing so. If one wants to change an activity or a fragment of the application, then all the end-to-end tests that go through that activity or fragment will fail. This makes tests unmaintainable as every change to the codebase makes them invalid.
 As a countermeasure, it is better to test fragments or activities individually.
