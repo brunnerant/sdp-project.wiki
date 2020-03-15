@@ -6,7 +6,7 @@ Because of that, we must design robust asynchronous interfaces, so that our appl
 ## The current infrastructure
 Currently, there are two main classes to handle asynchronous operations in our app:
 * `Callback<T>`: A callback is a function (represented by a class) that can be passed to an asynchronous service and that will be called once the task has completed. This allows to delay the processing of data.
-* `Response<T>`: This class models a response from a service. Since services can sometimes (and will) fail, this class can have to states. The first, is when the data of type `T` was successfully received. The other case is when the service failed, with a customizable error code.
+* `Response<T>`: This class models a response from a service. Since services can sometimes (and will) fail, this class can have two states. The first, is when the data of type `T` was successfully received. The other case is when the service failed, with a customizable error code.
 
 ## Asynchronous data processing in the UI
 Asynchronous data processing in the view can be tricky, because it is easy to create data races. In android, all actions on the UI must be performed from the UI thread. But asynchronous responses often come from another thread, so the UI cannot be directly updated.
