@@ -10,4 +10,5 @@ Currently, there are two main classes to handle asynchronous operations in our a
 
 # Asynchronous data processing in the UI
 Asynchronous data processing in the view can be tricky, because it is easy to create data races. In android, all actions on the UI must be performed from the UI thread. But asynchronous responses often come from another thread, so the UI cannot be directly updated.
+
 The solution is to use a `Handler` in activities where this problem occurs. A `Handler` is a thread-safe message/action queue that allows to pass information or post actions from different threads. When data arrives asynchronously, it can be handled by using `Handler.postAction(...)` to run the action on the UI thread.
