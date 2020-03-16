@@ -1,6 +1,6 @@
 # QEDit Wiki
 
-Welcome to the sdp-project wiki !
+Welcome to the QEDit wiki !
 
 This wiki is used to have an official specification of several parts of the app. This is mainly for better coordination of work between the team members ;).
 It also contains a set of tutorials so that everyone in the team can learn the best practices of Android development.
