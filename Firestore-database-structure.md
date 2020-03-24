@@ -19,7 +19,7 @@ We describe here the structure we have adopted to store the list of available qu
     
     quizzes
     |
-    |--<quizz_id>
+    |--<quiz_id>
     |  |--title_fr(string)
     |  |--title_en(string)
     |  |--title_de(string)
