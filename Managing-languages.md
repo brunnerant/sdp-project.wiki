@@ -16,8 +16,8 @@ Locale.getDefault().getLanguage()
 It will return a String which is the language code ("en" for English, "fr" for French, etc.).
 
 # Add a language
-To add a language, there are 2 steps:
-* Create a folder res/strings-<language-code> (e.g. res/strings-fr for French)
+To add a language, you need to:
+* Create a folder res/strings-\<language-code\> (e.g. res/strings-fr for French)
 * Create a new file "strings.xml" in this folder
 * Populate this file by translating all the translatable strings
 * In the original strings.xml, add the new language to "languages_list" and the new language code to "languages_codes". The languages in these 2 lists must be in the same order, otherwise there will be translation bugs.
