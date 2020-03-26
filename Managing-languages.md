@@ -13,7 +13,7 @@ The current language of the app can be accessed with the following call:
 ```
 Locale.getDefault().getLanguage()
 ```
-It will return a String which is the language code ("en" for English, "fr" for French, etc.)
+It will return a String which is the language code ("en" for English, "fr" for French, etc.).
 
 # Add a language
 To add a language, there are 2 steps:
