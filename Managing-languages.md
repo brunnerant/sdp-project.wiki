@@ -1,4 +1,58 @@
-test
+# Library used
+The app's language is managed with the library LocaleHelper.java. This library allows us to:
+* Remember the language change after the application is closed
+* Update currently visible UI properly according to the selected language
+
+# Access current app language
+The current language of the app can be accessed with the global variable
 ```
-test
+Locale.getDefault().getLanguage()
+```
+It will return a String which is the language code ("en" for English, "fr" for French, etc.)
+
+# Add a language
+To add a language, there are 2 steps:
+* Create a folder res/strings-<language-code> (e.g. res/strings-fr for French)
+* Create a new file "strings.xml" in this folder
+* Populate this file by translating all the translatable strings
+* In the original strings.xml, add the new language to "languages_list" and the new language code to "languages_codes". The languages in these 2 lists must be in the same order, otherwise there will be translation bugs.
+In the original strings.xml, the untranslatable strings have the attribute
+```
+translatable="false"
+```
+These strings must not be translated (i.e. they must not be added in the new strings.xml).
+There is nothing else to do. The new language will appear in the option to select a language in LoginActivity.
+Note that the default strings.xml is for English. In fact, if the language of the system does not have an associated string resource, this default string resource is loaded and therefore the app is in English.
+
+# Insert a string in the code
+To insert a string in the application:
+```
+getResources().getString(R.string.<string_name>)
+```
+or
+```
+getResources().getStringArray(R.array.<string_array_name>)[<position>]
+```
+In tests:
+```
+<the activity rule>.getActivity().getString(R.string.<string_name>)
+```
+
+# Maintain the change language support
+If you create a new activity, in order to ensure that it is translated, you need to do 2 things.
+Firstly, update the activity title in the method "onCreate":
+```
+@Override
+protected void onCreate(Bundle savedInstanceState) {
+    ...
+    setTitle(R.string.<activity_title);
+}
+```
+Secondly, add the override method "attachBaseContext":
+```
+@Override
+/** This method is needed to apply the desired language at the activity startup */
+protected void attachBaseContext(Context base) {
+    super.attachBaseContext(LocaleHelper.onAttach(base));
+}
 ```
