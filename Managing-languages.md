@@ -38,7 +38,7 @@ or
 ```
 getResources().getStringArray(R.array.<string_array_name>)[<position>]
 ```
-for arrays. In tests:
+for arrays. In the tests:
 ```
 <the activity rule>.getActivity().getString(R.string.<string_name>)
 ```
