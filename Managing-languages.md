@@ -54,7 +54,7 @@ protected void onCreate(Bundle savedInstanceState) {
     setTitle(R.string.<activity_title);
 }
 ```
-Second, add the override method "attachBaseContext":
+Second, add the override method "attachBaseContext" in the activity java file:
 ```
 @Override
 /** This method is needed to apply the desired language at the activity startup */
