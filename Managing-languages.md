@@ -20,7 +20,7 @@ To add a language, you need to:
 * Create a folder res/strings-\<language-code\> (e.g. res/strings-fr for French)
 * Create a new file "strings.xml" in this folder
 * Populate this file by translating all the translatable strings
-* In the original strings.xml, add the new language to "languages_list" and the new language code to "languages_codes". The languages in these 2 lists must be in the same order, otherwise there will be translation bugs.
+* In the original strings.xml, add the new language to "languages_list" and the new language code to "languages_codes". The languages in these two lists must be in the same order, otherwise there will be translation bugs.
 In the original strings.xml, the untranslatable strings have the attribute
 ```
 translatable="false"
@@ -44,7 +44,7 @@ In tests:
 ```
 
 # Maintain the change language support
-If you create a new activity, in order to ensure that it is translated, you need to do 2 things.
+If you create a new activity, in order to ensure that it is translated, you need to do two things.
 Firstly, update the activity title in the method "onCreate":
 ```
 @Override
