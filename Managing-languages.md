@@ -45,6 +45,7 @@ for arrays. In the tests:
 
 # Maintain the change language support
 If you create a new activity, in order to ensure that it is translated, you need to do two things.
+
 First, update the activity title in the method "onCreate":
 ```
 @Override
