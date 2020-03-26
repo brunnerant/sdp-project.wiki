@@ -1,4 +1,6 @@
-# Library used
+# Library
+> Android by default uses the locale of the device to select the appropriate language dependent resources. And most of the time this behavior is enough for common applications.
+But for our application, we want to be able to change the language "on the fly"!
 The app's language is managed with the library LocaleHelper.java. This library allows us to:
 * Remember the language change after the application is closed
 * Update currently visible UI properly according to the selected language, and without restarting the activity
