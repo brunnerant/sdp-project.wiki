@@ -6,7 +6,7 @@ To do this, we use the library LocaleHelper.java. This library allows us to:
 * Remember the language change after the application is closed
 * Update currently visible UI properly according to the selected language, and without restarting the activity
 
-LocaleHelper.java is located in ch.epfl.qedit.util
+LocaleHelper.java is located in the package "ch.epfl.qedit.util".
 
 # Access current app language
 The current language of the app can be accessed with the global variable
