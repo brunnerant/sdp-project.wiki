@@ -45,7 +45,7 @@ for arrays. In the tests:
 
 # Maintain the change language support
 If you create a new activity, in order to ensure that it is translated, you need to do two things.
-Firstly, update the activity title in the method "onCreate":
+First, update the activity title in the method "onCreate":
 ```
 @Override
 protected void onCreate(Bundle savedInstanceState) {
@@ -53,7 +53,7 @@ protected void onCreate(Bundle savedInstanceState) {
     setTitle(R.string.<activity_title);
 }
 ```
-Secondly, add the override method "attachBaseContext":
+Second, add the override method "attachBaseContext":
 ```
 @Override
 /** This method is needed to apply the desired language at the activity startup */
