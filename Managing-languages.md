@@ -9,7 +9,7 @@ To do this, we use the library LocaleHelper.java. This library allows us to:
 LocaleHelper.java is located in the package "ch.epfl.qedit.util".
 
 # Access current app language
-The current language of the app can be accessed with the global variable
+The current language of the app can be accessed with the following call:
 ```
 Locale.getDefault().getLanguage()
 ```
