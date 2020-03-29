@@ -62,3 +62,35 @@ protected void attachBaseContext(Context base) {
     super.attachBaseContext(LocaleHelper.onAttach(base));
 }
 ```
+
+# Set the language
+To set the application language without restarting the app, create the global variables
+```
+private Context context;
+private Resources resources;
+```
+and initialize them:
+```
+@Override
+protected void onCreate(Bundle savedInstanceState) {
+    ...
+    context = getBaseContext();
+    resources = getResources();
+    ...
+}
+```
+Next, use the helper:
+```
+context = LocaleHelper.setLocale(this, languageCode);
+```
+The language is changed. Now, we need to use the resources of this context:
+```
+resources = context.getResources();
+```
+All the strings in the current class must be accessed with the global variable "resources".
+Finally, you need to update the currently displayed strings and the title of the activity. For example, in LoginActivity:
+```
+tokenText.setHint(resources.getString(R.string.token_hint));
+loginButton.setText(resources.getString(R.string.login_button_text));
+setTitle(resources.getString(R.string.title_activity_login));
+```
