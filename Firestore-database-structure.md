@@ -64,3 +64,4 @@ There are several remarques to make about this structure.
 3. index: we store the index in case we want to update the quiz and reordered the questions. Two questions in questions_en, questions_fr or questions_de cannot have the same index. However, several answers can have the same index. If this is the case, the AnswerFormat will be a MultiField.
 4. matrix, columns, rows, has_decimal, has_sign, max_chars and matrix_correction are fields related to a MatrixAnswerFormat. If we define an answer as a MatrixAnswerFormat, we don't put any field related to an other AnswerFromat type in the document.
 5. If we define an answer as a matrix, the fields matrix, columns and rows are mandatory, all the other field are optional.
+6. If the matrix is already prefilled, we put the values in the matrix ARRAY and put null in the case we need to fill with the answer.
