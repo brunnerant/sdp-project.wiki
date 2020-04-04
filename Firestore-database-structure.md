@@ -18,7 +18,7 @@ A role of a user can be:
 We describe here the structure we have adopted to store the list of available quizzes in firestore:
 
     quizzes
-    |--<quizID>
+    |--<quiz_id>
     |  |--supported_language ARRAY
     |  |--title_en STRING
     |  |--title_fr STRING
@@ -30,7 +30,7 @@ We describe here the structure we have adopted to store the list of available qu
     |  |  |  `--text  STRING
     |  |  `--...
     |  |--questions_fr
-    |  |  |--<questionID>
+    |  |  |--<question_id>
     |  |  |  |--index INT
     |  |  |  |--title STRING
     |  |  |  `--text  STRING
@@ -42,20 +42,23 @@ We describe here the structure we have adopted to store the list of available qu
     |  |  |  `--text  STRING
     |  |  `--...
     |  `--answers
-    |     |--index INT
-    |     |--text_en STRING
-    |     |--text_fr STRING
-    |     |--text_de STRING
-    |     |--matrix  ARRAY (OPT)
-    |     |--columns INT (OPT)
-    |     |--rows    INT (OPT)
-    |     |--has_decimal BOOLEAN (OPT)
-    |     |--has_sign    BOOLEAN (OPT)
-    |     |--max_chars   INT (OPT)
-    |     |--matrix_correction ARRAY (OPT)
-    |     `--graph NOT SUPPORTED YET (OPT)
-    `-- ...   
+    |     |--<answer_id>
+    |     |  |--index INT
+    |     |  |--text_en STRING
+    |     |  |--text_fr STRING
+    |     |  |--text_de STRING
+    |     |  |--matrix  ARRAY (OPT)
+    |     |  |--columns INT (OPT)
+    |     |  |--rows    INT (OPT)
+    |     |  |--has_decimal BOOLEAN (OPT)
+    |     |  |--has_sign    BOOLEAN (OPT)
+    |     |  |--max_chars   INT (OPT)
+    |     |  |--matrix_correction ARRAY (OPT)
+    |     |  `--graph NOT SUPPORTED YET (OPT)
+    |     `--...
+    `-- ...  
  
 There are several remarques to make about this structure.
 1. supported_language: it's an array of string that contains all the language in which this quiz is translated. example here, the language supported by this quiz are: [ "en", "fr", "de" ]. When we load a quiz, we first load this table and search if the language of the app is supported by this quiz. If yes, we load the entire quiz, else we ask to the user in wich language he wants to load the quiz.
-2. 
+2. <question_id> and <answer_id> are not used
+3. index: we store the index in case we want to update the quiz and reordered the questions. Two questions in questions_en, questions_fr or questions_de cannot have the same index. However, several answers can have the same index. If this is the case, the AnswerFormat will be a MultiField.
