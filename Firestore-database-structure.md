@@ -19,8 +19,7 @@ We describe here the structure we have adopted to store the list of available qu
 
     quizzes
     |--<quiz_id>
-    |  |--supported_language ARRAY  
-    |  |--time TIMESTAMP
+    |  |--supported_language ARRAY
     |  |--string_pools
     |  |  |--<en>
     |  |  |  |--main_title STRING
