@@ -19,7 +19,10 @@ We describe here the structure we have adopted to store the list of available qu
 
     quizzes
     |--<quiz_id>
-    |  |--supported_language ARRAY
+    |  |--supported_language ARRAY OF STRING
+    |  |  |--0 "en"
+    |  |  |--1 "de"
+    |  |  `--2 "fr"
     |  |--string_pools
     |  |  |--<en>
     |  |  |  |--main_title STRING
@@ -41,18 +44,24 @@ We describe here the structure we have adopted to store the list of available qu
     |     |  |--index INT
     |     |  |--title STRING (id)
     |     |  |--text  STRING (id)
-    |     |   `--answers
-    |     |      |--<answer_id>
-    |     |      |  |--index INT
+    |     |   `--answers ARRAY OF MAP
+    |     |      |--0
     |     |      |  |--helper_text STRING (OPT)(id)
-    |     |      |  |--matrix  ARRAY (OPT)
-    |     |      |  |--columns INT (OPT)
-    |     |      |  |--rows    INT (OPT)
+    |     |      |  |--matrix  ARRAY
+    |     |      |  |--columns INT
+    |     |      |  |--rows    INT
     |     |      |  |--has_decimal BOOLEAN (OPT)
     |     |      |  |--has_sign    BOOLEAN (OPT)
     |     |      |  |--max_chars   INT (OPT)
-    |     |      |  |--matrix_correction ARRAY (OPT)
-    |     |      |  `--graph NOT SUPPORTED YET (OPT)
+    |     |      |  `--matrix_correction ARRAY
+    |     |      |--1
+    |     |      |  |--helper_text STRING (OPT)(id)
+    |     |      |  |--matrix  ARRAY
+    |     |      |  |--columns INT
+    |     |      |  |--rows    INT
+    |     |      |  `--matrix_correction ARRAY
+    |     |      |--2
+    |     |      |  `--graph NOT SUPPORTED YET
     |     |      `--...
     |     `--...
     `--...
