@@ -19,7 +19,7 @@ We describe here the structure we have adopted to store the list of available qu
 
     quizzes
     |--<quiz_id>
-    |  |--supported_language ARRAY OF STRING
+    |  |--languages ARRAY OF STRING
     |  |  |--0 "en"
     |  |  |--1 "de"
     |  |  `--2 "fr"
