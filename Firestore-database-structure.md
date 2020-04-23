@@ -6,70 +6,67 @@ We describe here the structure we have adopted to store the list of QEDit users 
     |  |--first_name STRING
     |  |--last_name  STRING
     |  |--city STRING
-    |  |--role STRING
     |  `--birthday DATE
     `-- ...
 
-A role of a user can be: 
-* 'participant'
-* 'admin'
-* 'editor'
 ## Quizzes
 We describe here the structure we have adopted to store the list of available quizzes in firestore:
 
     quizzes
     |--<quiz_id>
-    |  |--languages ARRAY OF STRING
+    |  |--languages
     |  |  |--0 "en"
     |  |  |--1 "de"
     |  |  `--2 "fr"
     |  |--string_pools
-    |  |  |--<en>
+    |  |  |--"en"
     |  |  |  |--main_title STRING
     |  |  |  |--id0 STRING
     |  |  |  |--id1 STRING
     |  |  |  `-- ...
-    |  |  |--<de>
+    |  |  |--"de"
     |  |  |  |--main_title STRING
     |  |  |  |--id0 STRING
     |  |  |  |--id1 STRING
     |  |  |  `-- ...
-    |  |  `--<fr>
+    |  |  `--"fr"
     |  |     |--main_title STRING
     |  |     |--id0 STRING
     |  |     |--id1 STRING
     |  |     `-- ...
+    |  |--structure
+    |  |  |--0 <question-id-0> STRING
+    |  |  |--1 <question-id-1> STRING
+    |  |  |--2 <question-id-2> STRING
+    |  |  `--3 <question-id-3> STRING
     |  `--questions
-    |     |--<question_id>
-    |     |  |--index INT
+    |     |--<question-id>
     |     |  |--title STRING (id)
     |     |  |--text  STRING (id)
-    |     |   `--answers ARRAY OF MAP
+    |     |   `--answers
     |     |      |--0
     |     |      |  |--helper_text STRING (OPT)(id)
-    |     |      |  |--matrix  ARRAY
+    |     |      |  |--type = "matrix"
     |     |      |  |--columns INT
     |     |      |  |--rows    INT
-    |     |      |  |--has_decimal BOOLEAN (OPT)
-    |     |      |  |--has_sign    BOOLEAN (OPT)
-    |     |      |  |--max_chars   INT (OPT)
-    |     |      |  `--matrix_correction ARRAY
+    |     |      |  |--matrix
+    |     |      |  |  |--"<row>,<col>"
+    |     |      |  |  |  |--type STRING
+    |     |      |  |  |  |--text STRING
+    |     |      |  |  |  `--max_characters INT
+    |     |      |  |  `--...
+    |     |      |  `--correction (this is for later)
+    |     |      |     |--"<row>,<col>" = <expected>
+    |     |      |     `--...
     |     |      |--1
     |     |      |  |--helper_text STRING (OPT)(id)
-    |     |      |  |--matrix  ARRAY
-    |     |      |  |--columns INT
-    |     |      |  |--rows    INT
-    |     |      |  `--matrix_correction ARRAY
-    |     |      |--2
-    |     |      |  `--graph NOT SUPPORTED YET
+    |     |      |  |--type = "graph" (not supported yet)
+    |     |      |  `--...
     |     |      `--...
     |     `--...
     `--...
  
 There are several remarks to make about this structure.
-1. supported_languages: it's an array of strings that contains all the languages in which this quiz is translated. For example, here, the languages supported by this quiz are: [ "en", "fr", "de" ]. When we load a quiz, we first load this table and search if the language of the app is supported by this quiz. If yes, we load the entire quiz, else we ask to the user in wich language he wants to load the quiz.
-2. <question_id> and <answer_id> are not used
-3. index: we store the index in case we want to update the quiz and reorder the questions. Two questions in questions collection cannot have the same index.
-4. matrix, columns, rows, has_decimal, has_sign, max_chars and matrix_correction are fields related to a MatrixAnswerFormat. If we define an answer as a MatrixAnswerFormat, we don't put any field related to another AnswerFromat type in the document.
-5. If we define an answer as a matrix, the fields matrix, columns and rows are mandatory, and all the other field are optional.
-6. If the matrix is already pre-filled, we put the values in the matrix ARRAY and put null in the case we need to fill with the answer.
+- supported_languages: it's an array of strings that contains all the languages in which this quiz is translated. For example, here, the languages supported by this quiz are: [ "en", "fr", "de" ]. When we load a quiz, we first load this table and search if the language of the app is supported by this quiz. If yes, we load the entire quiz, else we ask to the user in which language he wants to load the quiz.
+- The questions of a quiz are stored by id. This allows very cheap reordering, addition and deletion of the questions within a quiz, by just changing the `structure` field of the quiz.
+- The answers are determined by their `type`. Then, each type has a specific set of attributes. For example, matrices have `row`, `collumn` and `matrix` to determine their shape.
