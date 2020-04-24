@@ -14,11 +14,11 @@ We describe here the structure we have adopted to store the list of available qu
 
     quizzes
     |--<quiz_id>
-    |  |--languages
-    |  |  |--0 "en"
-    |  |  |--1 "de"
-    |  |  `--2 "fr"
-    |  |--string_pools
+    |  |--languages ARRAY
+    |  |  |--"en"
+    |  |  |--"de"
+    |  |  `--"fr"
+    |  |--string_pools SUB COLLECTION
     |  |  |--"en"
     |  |  |  |--main_title STRING
     |  |  |  |--id0 STRING
@@ -34,13 +34,9 @@ We describe here the structure we have adopted to store the list of available qu
     |  |     |--id0 STRING
     |  |     |--id1 STRING
     |  |     `-- ...
-    |  |--structure
-    |  |  |--0 <question-id-0> STRING
-    |  |  |--1 <question-id-1> STRING
-    |  |  |--2 <question-id-2> STRING
-    |  |  `--3 <question-id-3> STRING
-    |  `--questions
+    |  `--questions SUB COLLECTION
     |     |--<question-id>
+    |     |  |--index INT
     |     |  |--title STRING (id)
     |     |  |--text  STRING (id)
     |     |   `--answers
@@ -67,6 +63,7 @@ We describe here the structure we have adopted to store the list of available qu
     `--...
  
 There are several remarks to make about this structure.
-- supported_languages: it's an array of strings that contains all the languages in which this quiz is translated. For example, here, the languages supported by this quiz are: [ "en", "fr", "de" ]. When we load a quiz, we first load this table and search if the language of the app is supported by this quiz. If yes, we load the entire quiz, else we ask to the user in which language he wants to load the quiz.
-- The questions of a quiz are stored by id. This allows very cheap reordering, addition and deletion of the questions within a quiz, by just changing the `structure` field of the quiz.
+- `supported_languages` is an array of strings that contains all the languages in which this quiz is translated. For example, here, the languages supported by this quiz are: [ "en", "fr", "de" ]. When we load a quiz, we first load this table and search if the language of the app is supported by this quiz. If yes, we load the entire quiz, else we ask to the user in which language he wants to load the quiz.
+- `string_pools` is a sub-collection so that each string pool can be loaded individually (if it was a document, all the string pools would be loaded, which is not what we want).
+- `questions` is also a sub-collection, so that they are not loaded when retrieving other fields of the document.
 - The answers are determined by their `type`. Then, each type has a specific set of attributes. For example, matrices have `row`, `collumn` and `matrix` to determine their shape.
