@@ -39,7 +39,7 @@ We describe here the structure we have adopted to store the list of available qu
     |     |  |--index INT
     |     |  |--title STRING (id)
     |     |  |--text  STRING (id)
-    |     |   `--answers
+    |     |   `--answers ARRAY
     |     |      |--0
     |     |      |  |--helper_text STRING (OPT)(id)
     |     |      |  |--type = "matrix"
