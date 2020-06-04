@@ -11,3 +11,4 @@ It also contains a set of tutorials so that everyone in the team can learn the b
 * Asynchronous data processing: [[here|Asynchronous access to services]]
 * Firestore database structure: [[here|Firestore database structure]]
 * Managing languages: [[here|Managing languages]]
+* External interfaces: [[here|External interfaces]]
