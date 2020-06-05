@@ -2,11 +2,13 @@
 We describe here the structure we have adopted to store the list of QEDit users in firestore:
     
     users
-    |--<user_token>
+    |--<user_id>
     |  |--first_name STRING
     |  |--last_name  STRING
-    |  |--city STRING
-    |  `--birthday DATE
+    |  |--score      INTEGER
+    |  |--successes  INTEGER
+    |  |--attempt    INTEGER
+    |  `--quizzes    MAP[quizId STRING, title STRING]
     `-- ...
 
 ## Quizzes
